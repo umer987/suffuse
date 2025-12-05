@@ -1,0 +1,706 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Amiri', serif;
+    padding-top: 80px;
+}
+
+.navbar {
+    background-color: #fff;
+    padding: 1rem 2rem;
+    border-bottom: 1px solid #e0e0e0;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.logo {
+    font-family: 'Amiri', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 1.5rem;
+}
+
+.nav-links a {
+    font-family: 'Amiri', serif;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-decoration: none;
+    color: #333;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: #666;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 1rem;
+    position: relative;
+}
+
+.icon {
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: opacity 0.3s ease, color 0.3s ease;
+    color: #000;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.icon:hover {
+    opacity: 0.7;
+    color: #000;
+}
+}
+
+.hero {
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(135deg, #e8d4c4 0%, #d4a598 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-slider {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.hero-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.8s ease-in-out, transform 0.8s ease-in-out;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-slide.active {
+    opacity: 1;
+    animation: scaleIn 5s ease-in-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(1);
+    }
+    to {
+        transform: scale(1.05);
+    }
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    position: relative;
+}
+
+.hero-title {
+    font-family: 'Amiri', serif;
+    font-size: 6rem;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #2c2c2c;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.hero-subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    letter-spacing: 4px;
+    color: #4a4a4a;
+    margin-top: 1rem;
+    text-transform: uppercase;
+}
+
+.products-section {
+    padding: 4rem 2rem;
+    background-color: #fafafa;
+    margin-top: 500px;
+}
+
+.section-title {
+    font-family: 'Amiri', serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+    color: #2c2c2c;
+    margin-bottom: 3rem;
+    font-weight: 400;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: #fff;
+    overflow: hidden;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background-size: cover;
+    background-position: center;
+}
+
+.product-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 1.5rem 1rem 0.5rem;
+    color: #2c2c2c;
+    font-weight: 500;
+}
+
+.product-price {
+    font-family: 'Amiri', serif;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 0 1rem 1.5rem;
+    color: #666;
+}
+
+.button-container {
+    display: flex;
+    justify-content: center;
+    margin-top: 3rem;
+}
+
+.view-all-btn {
+    font-family: 'Amiri', serif;
+    background-color: #5a5a5a;
+    color: #fff;
+    padding: 0.8rem 2rem;
+    text-decoration: none;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    transition: background-color 0.3s ease;
+    display: inline-block;
+}
+
+.view-all-btn:hover {
+    background-color: #3a3a3a;
+}
+
+.products-section-hover {
+    padding: 4rem 2rem;
+    background-color: #fff;
+}
+
+.products-grid-hover {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-card-hover {
+    background-color: #fff;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.product-image-hover {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+    transition: transform 0.5s ease;
+}
+
+.product-card-hover:hover .product-image-hover {
+    transform: scale(1.1);
+}
+
+.product-card-hover .product-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    text-align: center;
+    padding: 1.5rem 1rem 0.5rem;
+    color: #2c2c2c;
+    font-weight: 500;
+}
+
+.product-card-hover .product-price {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 1rem 1.5rem;
+    color: #666;
+}
+
+.footer {
+    background-color: #f8f8f8;
+    padding: 3rem 2rem;
+    border-top: 1px solid #e0e0e0;
+}
+
+.footer-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    max-width: 1400px;
+    margin: 0 auto 3rem;
+}
+
+.footer-column {
+    padding: 0 1rem;
+}
+
+.footer-title {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #2c2c2c;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.footer-address {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.footer-info {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 1rem;
+    line-height: 1.6;
+}
+
+.footer-subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #2c2c2c;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.footer-hours {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #666;
+    margin-bottom: 0.3rem;
+}
+
+.footer-credit {
+    font-family: 'Amiri', serif;
+    font-size: 0.8rem;
+    color: #999;
+    margin-top: 1rem;
+}
+
+.footer-description {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #666;
+    line-height: 1.6;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 0.5rem;
+}
+
+.footer-links a {
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #2c2c2c;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.social-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 50%;
+    text-decoration: none;
+    color: #2c2c2c;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    background-color: #2c2c2c;
+    color: #fff;
+    border-color: #2c2c2c;
+}
+
+/* Products Page Styles */
+.products-page-header {
+    padding: 3rem 2rem;
+    text-align: center;
+    background-color: #fafafa;
+    margin-top: 0;
+}
+
+.page-title {
+    font-family: 'Amiri', serif;
+    font-size: 3rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: #2c2c2c;
+    margin: 0 0 1rem 0;
+    font-weight: 400;
+}
+
+.page-subtitle {
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.full-products-section {
+    padding: 4rem 2rem;
+    background-color: #fff;
+}
+
+.full-products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2.5rem;
+    max-width: 1600px;
+    margin: 0 auto;
+}
+
+.full-product-card {
+    background-color: #fff;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.full-product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+}
+
+.full-product-image {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.5s ease;
+}
+
+.full-product-card:hover .full-product-image {
+    transform: scale(1.05);
+}
+
+.full-product-name {
+    font-family: 'Amiri', serif;
+    font-size: 1.2rem;
+    text-align: center;
+    padding: 1.5rem 1rem 0.5rem;
+    color: #2c2c2c;
+    font-weight: 500;
+}
+
+.full-product-price {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    text-align: center;
+    padding: 0 1rem 1rem;
+    color: #666;
+    font-weight: 600;
+}
+
+.add-to-cart-btn {
+    width: 90%;
+    margin: 0 auto 1.5rem;
+    display: block;
+    padding: 0.8rem 1rem;
+    background-color: #2c2c2c;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #444;
+    transform: scale(1.02);
+}
+
+/* Cart Modal Styles */
+.cart-count {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background-color: #d4a598;
+    color: #fff;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+}
+
+.cart-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-content {
+    background-color: #fff;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 8px;
+    padding: 2rem;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.cart-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 1rem;
+}
+
+.cart-header h2 {
+    font-family: 'Amiri', serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: #2c2c2c;
+}
+
+.close-cart {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.3s ease;
+}
+
+.close-cart:hover {
+    color: #2c2c2c;
+}
+
+.empty-cart {
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    color: #666;
+    padding: 2rem;
+}
+
+.cart-items {
+    margin-bottom: 2rem;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    gap: 1rem;
+}
+
+.item-info h3 {
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: #2c2c2c;
+    margin: 0 0 0.5rem 0;
+}
+
+.item-info p {
+    font-family: 'Amiri', serif;
+    font-size: 0.9rem;
+    color: #666;
+    margin: 0;
+}
+
+.item-quantity {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.qty-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    background-color: #f5f5f5;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.qty-btn:hover {
+    background-color: #2c2c2c;
+    color: #fff;
+    border-color: #2c2c2c;
+}
+
+.remove-btn {
+    background-color: #f5f5f5;
+    border: 1px solid #ddd;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.remove-btn:hover {
+    background-color: #d4a598;
+    color: #fff;
+    border-color: #d4a598;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 1rem;
+    background-color: #2c2c2c;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+
+.checkout-btn:hover {
+    background-color: #444;
+}
+
+/* Notification Styles */
+.notification {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background-color: #2c2c2c;
+    color: #fff;
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    font-family: 'Amiri', serif;
+    font-size: 0.95rem;
+    z-index: 2000;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.3s ease;
+}
+
+.notification.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
